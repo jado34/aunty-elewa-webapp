@@ -7,14 +7,45 @@ const LandingPage = ({ onOrderClick }) => {
       <section className="hero">
         <div className="container hero-content">
           <div className="hero-text">
-            <span className="hero-badge">Authentic Nigerian Cuisine</span>
-            <h1>Taste the Heart of <br /> <span className="text-highlight">Lagos</span> in Every Bite</h1>
-            <p>Experience the rich flavors of home-cooked Nigerian meals, delivered fresh to your doorstep.</p>
-            <div className="hero-actions">
-              <button className="btn hero-btn" onClick={onOrderClick}>Order Now</button>
-              <button className="btn btn-secondary" onClick={() => document.getElementById('about').scrollIntoView()}>Learn More</button>
+            <span className="hero-badge fade-in-up" style={{ animationDelay: '0.1s' }}>Authentic Nigerian Cuisine</span>
+            <h1 className="fade-in-up" style={{ animationDelay: '0.3s' }}>
+              Taste the Heart of <br />
+              <span className="text-highlight highlight-container">
+                Lagos
+                <svg className="highlight-svg" viewBox="0 0 200 60" preserveAspectRatio="none">
+                  <path className="highlight-path" d="M5 50 Q 100 35 195 50" fill="none" stroke="var(--primary)" strokeWidth="6" strokeLinecap="round" />
+                </svg>
+              </span>
+              {" "}in Every Bite
+            </h1>
+            <p className="fade-in-up" style={{ animationDelay: '0.5s' }}>Experience the rich flavors of home-cooked Nigerian meals, delivered fresh to your doorstep.</p>
+            <div className="hero-actions fade-in-up" style={{ animationDelay: '0.7s' }}>
+              <button className="btn hero-btn magnetic-btn" onClick={onOrderClick}>Order Now</button>
+              <button className="btn btn-secondary magnetic-btn" onClick={() => document.getElementById('about').scrollIntoView()}>Learn More</button>
+            </div>
+
+            {/* Trust Cluster */}
+            <div className="trust-cluster fade-in-up" style={{ animationDelay: '0.9s' }}>
+              <div className="avatar-group">
+                <img src="https://i.pravatar.cc/100?img=68" alt="User avatar" />
+                <img src="https://i.pravatar.cc/100?img=47" alt="User avatar" />
+                <img src="https://i.pravatar.cc/100?img=12" alt="User avatar" />
+                <div className="avatar-more">500+</div>
+              </div>
+              <div className="trust-text">
+                <div className="stars">★★★★★</div>
+                <span>Loved by our customers</span>
+              </div>
             </div>
           </div>
+        </div>
+
+        {/* Scroll Indicator */}
+        <div className="scroll-indicator fade-in" style={{ animationDelay: '1.2s' }}>
+          <div className="mouse">
+            <div className="wheel"></div>
+          </div>
+          <span className="scroll-text">Scroll</span>
         </div>
         <div className="hero-overlay"></div>
         <img
@@ -237,6 +268,149 @@ const LandingPage = ({ onOrderClick }) => {
         }
         .btn-secondary:hover {
            background: rgba(255,255,255,0.2);
+        }
+
+        /* Hero Awward Animations */
+        .fade-in-up {
+          opacity: 0;
+          transform: translateY(30px);
+          animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .fade-in {
+          opacity: 0;
+          animation: fadeIn 1s ease forwards;
+        }
+        @keyframes fadeInUp {
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+          to { opacity: 1; }
+        }
+        
+        .highlight-container {
+          position: relative;
+          display: inline-block;
+          z-index: 1;
+        }
+        .highlight-svg {
+          position: absolute;
+          bottom: -5px;
+          left: -5%;
+          width: 110%;
+          height: 100%;
+          z-index: -1;
+          pointer-events: none;
+        }
+        .highlight-path {
+          stroke-dasharray: 200;
+          stroke-dashoffset: 200;
+          animation: drawStroke 1s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+          animation-delay: 1.2s;
+        }
+        @keyframes drawStroke {
+          to { stroke-dashoffset: 0; }
+        }
+
+        /* Trust Cluster */
+        .trust-cluster {
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+          margin-top: 2.5rem;
+        }
+        .avatar-group {
+          display: flex;
+          align-items: center;
+        }
+        .avatar-group img, .avatar-more {
+          width: 44px;
+          height: 44px;
+          border-radius: 50%;
+          border: 2px solid white;
+          object-fit: cover;
+          margin-left: -12px;
+          background: var(--neutral-bg);
+          box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .avatar-group img:first-child {
+          margin-left: 0;
+        }
+        .avatar-more {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: var(--primary);
+          color: white;
+          font-size: 0.8rem;
+          font-weight: 700;
+        }
+        .trust-text {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0.2rem;
+        }
+        .trust-text .stars {
+          font-size: 1rem;
+          letter-spacing: 2px;
+          line-height: 1;
+        }
+        .trust-text span {
+          font-size: 0.85rem;
+          opacity: 0.9;
+          font-weight: 500;
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+          position: absolute;
+          bottom: 2.5rem;
+          left: 50%;
+          transform: translateX(-50%);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 0.5rem;
+          z-index: 5;
+          cursor: pointer;
+        }
+        .mouse {
+          width: 26px;
+          height: 40px;
+          border: 2px solid rgba(255, 255, 255, 0.6);
+          border-radius: 13px;
+          position: relative;
+        }
+        .wheel {
+          width: 4px;
+          height: 8px;
+          background: white;
+          border-radius: 2px;
+          position: absolute;
+          top: 6px;
+          left: 50%;
+          transform: translateX(-50%);
+          animation: scrollWheel 1.5s infinite;
+        }
+        .scroll-text {
+          font-size: 0.75rem;
+          text-transform: uppercase;
+          letter-spacing: 0.15em;
+          color: rgba(255, 255, 255, 0.7);
+        }
+        @keyframes scrollWheel {
+          0% { transform: translate(-50%, 0); opacity: 1; }
+          100% { transform: translate(-50%, 15px); opacity: 0; }
+        }
+        
+        @media (max-width: 600px) {
+           .trust-cluster {
+             justify-content: center;
+             margin-top: 2rem;
+           }
+           .scroll-indicator {
+             bottom: 1rem;
+           }
         }
 
         /* About */
